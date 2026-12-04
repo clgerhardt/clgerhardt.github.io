@@ -8,6 +8,14 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: "PepperBucks",
+    blurb:
+      "A private budgeting app for my household: balances, cash flow, recurring bills and net worth from our own bank accounts through Plaid.",
+    engine: "Go, Wails, Svelte, SQLite",
+    tags: ["Desktop app", "Personal finance"],
+    links: [{ label: "About", href: "/pepperbucks" }],
+  },
+  {
     title: "Risk of Resources",
     blurb:
       "Make and join Risk of Rain 2 modded speed run challenges with other players.",
