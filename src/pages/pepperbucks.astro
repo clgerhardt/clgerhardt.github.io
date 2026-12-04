@@ -1,0 +1,55 @@
+---
+import Base from "../layouts/Base.astro";
+
+const sections = [
+  {
+    heading: "What it is",
+    points: [
+      "PepperBucks is a personal budgeting app for one household: my wife and me.",
+      "It shows our checking and savings balances, cash flow, spending by category, recurring bills and net worth.",
+      "It is a desktop app for Mac and Windows. It is not offered to the public and has no sign-up.",
+    ],
+  },
+  {
+    heading: "How it uses Plaid",
+    points: [
+      "We connect our own bank accounts through Plaid Link, Plaid's secure sign-in page. PepperBucks never sees bank usernames or passwords.",
+      "PepperBucks reads account details, balances and transactions. It does not move money or make payments.",
+      "You can disconnect a bank in the app at any time, which also tells Plaid to remove the connection.",
+    ],
+  },
+  {
+    heading: "Privacy and data",
+    points: [
+      "Financial data stays on our own computers, in a file encrypted with a household passphrase (AES-256-GCM, key derived with Argon2id).",
+      "Plaid API keys are kept only inside that encrypted file.",
+      "There is no PepperBucks server or cloud database, and no data is sold, shared or used for advertising.",
+      "Deleting the encrypted file, or using Start over in the app's settings, removes all stored data.",
+    ],
+  },
+];
+---
+
+<Base title="PepperBucks" description="PepperBucks: a private household budgeting app that uses Plaid.">
+  <h1 class="text-2xl">PepperBucks</h1>
+  <p class="mt-3 text-muted-foreground">A private budgeting app for my household, built by Christian Gerhardt.</p>
+  <section class="pixel-box mt-8 p-5 md:p-6">
+    {
+      sections.map((s, i) => (
+        <div class={i ? "mt-6" : ""}>
+          <h2 class="font-sans text-lg font-semibold tracking-normal text-secondary">{s.heading}</h2>
+          <ul class="mt-2 list-['▪'] space-y-2 pl-5 marker:text-primary [&>li]:pl-2">
+            {s.points.map((p) => <li>{p}</li>)}
+          </ul>
+        </div>
+      ))
+    }
+    <div class="mt-6">
+      <h2 class="font-sans text-lg font-semibold tracking-normal text-secondary">Contact</h2>
+      <p class="mt-2">
+        Questions about PepperBucks can go to me through{" "}
+        <a href="https://github.com/clgerhardt" target="_blank" rel="noreferrer" class="text-primary underline hover:text-accent">GitHub</a>.
+      </p>
+    </div>
+  </section>
+</Base>
